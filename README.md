@@ -39,3 +39,27 @@ Verification creates temporary Terminal and PowerShell settings, checks the back
 ## Release versions
 
 `v1.0.0` is the first versioned repository snapshot and contains the original executable. The executable retains its internal assembly version, `1.2.0.0`. Build timestamps can make a freshly built executable differ from the archived binary.
+
+## Stone and Clay preview
+
+This development branch adds Stone and Clay, each with a paper-light and charcoal-dark palette. Windows Terminal follows the Windows app appearance setting. Its profile menu has both working profiles and a separate welcome profile that shows the original landscape. Zed follows the system setting and overrides only the terminal colors of its selected light and dark editor themes.
+
+Oh My Posh loads from the shared PowerShell 7 profile. Other editors can use the same prompt by starting `pwsh` with its profile enabled. Configure the same ANSI palette and font in those editors for matching colors. Codex and Claude Code use the terminal's typography and indexed colors where supported. Colors that either CLI sets explicitly can still vary.
+
+### Try the preview
+
+Install PowerShell 7, Oh My Posh, and JetBrainsMono Nerd Font first. Windows Terminal uses 15 points. Zed uses a 20-pixel setting as a starting size for a comparable display at 96 DPI.
+
+Pass the settings paths for the Windows Terminal edition you have and for Zed if installed. This example uses the stable Microsoft Store edition of Windows Terminal.
+
+```powershell
+$terminal = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
+$zed = "$env:APPDATA\Zed\settings.json"
+.\Install-Preview.ps1 -Palette Stone -TerminalSettings $terminal -ZedSettings $zed
+```
+
+Use `-Palette Clay` to choose Clay as the default in both apps. Reopen terminal sessions after setup. The indexed colors follow the host palette. The PSReadLine history selection reads the system appearance when a new PowerShell session starts.
+
+The preview records backups in `~/.shan-shui/preview/backups/`, with a `restore.txt` mapping each file to its original path. It removes the two known v1 profile blocks and enables the shared PowerShell profile. Existing JSON settings are loaded and written back, which normalizes formatting and removes JSON comments.
+
+See the [Windows Terminal profile settings](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance) and [Zed theme overrides](https://zed.dev/docs/themes#theme-overrides) for the supported settings.
