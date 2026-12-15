@@ -29,7 +29,8 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         $wt.theme -ne 'system' -or $wt.schemes.Count -ne 4 -or
         $names -notcontains 'Shan Shui Stone' -or $names -notcontains 'Shan Shui Clay' -or
         -not $welcome -or $welcome.commandline -notlike '* -NoExit -File "*Welcome.ps1"' -or
-        $welcome.tabTitle -ne '山水 - Shan Shui' -or -not $welcome.suppressApplicationTitle -or
+        $welcome.tabTitle -ne '山水 - Shan Shui' -or $welcome.startingDirectory -ne '%USERPROFILE%' -or
+        -not $welcome.suppressApplicationTitle -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'Welcome.ps1')) -or
         $welcome.backgroundImage -or $welcome.backgroundImageOpacity -ne 0 -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-light.sixel')) -or
@@ -38,6 +39,7 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-dark-compact.sixel')) -or
         ($workProfiles | Where-Object {
             $_.backgroundImage -or $_.backgroundImageOpacity -ne 0 -or
+            $_.startingDirectory -ne '%USERPROFILE%' -or
             $_.tabTitle -ne '山水 - Shan Shui' -or -not $_.suppressApplicationTitle
         }) -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.light).background -ne $Light -or

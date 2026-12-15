@@ -82,6 +82,7 @@ foreach ($family in $palettes.Keys) {
         name = "Shan Shui $family"
         tabTitle = $tabTitle
         suppressApplicationTitle = $true
+        startingDirectory = '%USERPROFILE%'
         commandline = '"' + $PowerShell + '" -NoLogo'
         environment = [ordered]@{ SHAN_SHUI_PALETTE = $family }
         font = [ordered]@{ face = $font; size = 15; weight = 'normal' }
