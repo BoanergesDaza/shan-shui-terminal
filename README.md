@@ -153,7 +153,7 @@ The [v1.0.0 release](https://github.com/BoanergesDaza/shan-shui-terminal/release
 
 ## Stone and Clay preview
 
-Stone uses white and neutral gray by day and graphite with pale text at night. Clay uses pale terracotta by day and deep fired-clay tones at night. Windows Terminal follows the Windows app appearance setting. **Shan Shui Welcome** places a painted mountain-and-river landscape beside the 山水 title and motto. On Windows Terminal 1.22 or later, clearing the terminal also clears the inline artwork. Narrow windows show a compact text greeting.
+Stone uses white and neutral gray by day and graphite with pale text at night. Clay uses pale terracotta by day and deep fired-clay tones at night. Windows Terminal follows the Windows app appearance setting. **Shan Shui Welcome** places a graphite valley beside the 山水 title, with the Chinese motto centered above its Spanish translation. On Windows Terminal 1.22 or later, clearing the terminal also clears the inline artwork. Narrow windows show a compact text greeting.
 
 The [gallery](#terminal-gallery) shows both palettes in light and dark mode.
 

@@ -24,32 +24,37 @@ def draw_segments(draw, x, y, segments, font):
 
 
 def compose(landscape, colors):
-    panel = Image.new("RGBA", (1120, 360))
-    panel.alpha_composite(landscape, (14, (panel.height - landscape.height) // 2))
+    panel = Image.new("RGBA", (1120, 408))
+    panel.alpha_composite(landscape, (14, (254 - landscape.height) // 2))
     draw = ImageDraw.Draw(panel)
     cjk_bold = WINDOWS_FONTS / "msyhbd.ttc"
     mono = USER_FONTS / "JetBrainsMonoNerdFontMono-Regular.ttf"
     mono_bold = USER_FONTS / "JetBrainsMonoNerdFontMono-SemiBold.ttf"
     title = ImageFont.truetype(str(cjk_bold), 138)
     heading = ImageFont.truetype(str(mono_bold), 33)
-    motto = ImageFont.truetype(str(cjk_bold), 33)
-    translation = ImageFont.truetype(str(mono), 20)
+    motto = ImageFont.truetype(str(cjk_bold), 54)
+    translation = ImageFont.truetype(str(mono), 16)
     x = 746
     draw.text((x - 9, -5), "山水", fill=colors["red"], font=title)
     draw.text((x, 164), "Shan Shui", fill=colors["ink"], font=heading)
-    draw.line((x, 220, 1060, 220), fill=colors["rule"], width=1)
-    draw_segments(draw, x, 235, (
+    center = panel.width // 2
+    draw.line((center - 42, 268, center + 42, 268), fill=colors["rule"], width=1)
+    motto_parts = (
         ("以", colors["ink"]), ("智慧", colors["gold"]), ("创造", colors["ink"]), ("财富", colors["red"]),
-    ), motto)
-    draw_segments(draw, x, 292, (("Crear ", colors["muted"]), ("riqueza", colors["red"])), translation)
-    draw_segments(draw, x, 321, (
-        ("mediante la ", colors["muted"]), ("sabiduría", colors["gold"]), (".", colors["muted"]),
-    ), translation)
+    )
+    motto_width = sum(draw.textlength(text, font=motto) for text, _ in motto_parts)
+    draw_segments(draw, center - motto_width / 2, 285, motto_parts, motto)
+    draw.text(
+        (center, 365), "Crear riqueza mediante la sabiduría.",
+        fill=colors["muted"], font=translation, anchor="mt",
+    )
     return panel
 
 
-def encode_sixel(image):
-    indexed = image.convert("RGB").quantize(colors=96)
+def encode_sixel(image, background):
+    raster = Image.new("RGBA", image.size, background)
+    raster.alpha_composite(image)
+    indexed = raster.convert("RGB").quantize(colors=144)
     palette = indexed.getpalette()
     alpha = image.getchannel("A").load()
     pixels = indexed.load()
@@ -63,7 +68,7 @@ def encode_sixel(image):
         planes = {}
         for offset in range(min(6, image.height - y)):
             for x in range(image.width):
-                if alpha[x, y + offset] >= 85:
+                if alpha[x, y + offset] >= 72:
                     index = pixels[x, y + offset]
                     if index not in planes:
                         planes[index] = [0] * image.width
@@ -87,13 +92,13 @@ def main():
     args = parser.parse_args()
     with Image.open(PREVIEW / "artwork/welcome-landscape.png") as template:
         landscape = template.convert("RGBA")
-    landscape.thumbnail((688, 345), Image.Resampling.LANCZOS)
+    landscape.thumbnail((688, 242), Image.Resampling.LANCZOS)
 
     for mode, colors in THEMES.items():
         panel = compose(landscape, colors)
-        compact = panel.resize((728, 234), Image.Resampling.LANCZOS)
-        (PREVIEW / f"welcome-{mode}.sixel").write_bytes(encode_sixel(panel))
-        (PREVIEW / f"welcome-{mode}-compact.sixel").write_bytes(encode_sixel(compact))
+        compact = panel.resize((728, 265), Image.Resampling.LANCZOS)
+        (PREVIEW / f"welcome-{mode}.sixel").write_bytes(encode_sixel(panel, colors["background"]))
+        (PREVIEW / f"welcome-{mode}-compact.sixel").write_bytes(encode_sixel(compact, colors["background"]))
         if args.preview_dir:
             args.preview_dir.mkdir(parents=True, exist_ok=True)
             proof = Image.new("RGBA", panel.size, colors["background"])
