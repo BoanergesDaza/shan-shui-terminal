@@ -9,7 +9,7 @@ using System.Text;
 [assembly: AssemblyTitle("Shan Shui Terminal Setup")]
 [assembly: AssemblyProduct("Shan Shui Terminal")]
 [assembly: AssemblyVersion("1.1.0.0")]
-[assembly: AssemblyInformationalVersion("1.1.0-beta.1")]
+[assembly: AssemblyInformationalVersion("1.1.0-beta.2")]
 
 internal static class Launcher
 {
