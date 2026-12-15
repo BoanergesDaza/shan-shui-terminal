@@ -123,7 +123,13 @@ if ($ZedSettings) {
     $zed.terminal ??= [ordered]@{}
     $zed.terminal.env ??= [ordered]@{}
     $zed.terminal.env.SHAN_SHUI_PALETTE = $Palette
-    $zed.terminal.shell = [ordered]@{ with_arguments = [ordered]@{ program = $PowerShell; args = @('-NoLogo') } }
+    $zed.terminal.shell = [ordered]@{
+        with_arguments = [ordered]@{
+            program = $PowerShell
+            args = @('-NoLogo')
+            title_override = $tabTitle
+        }
+    }
     $zed.terminal.font_family = $font
     $zed.terminal.font_size = 20
     $zed.terminal.line_height = 'standard'

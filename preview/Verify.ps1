@@ -44,6 +44,8 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.dark).background -ne $Dark -or
         $zed.theme.mode -ne 'system' -or $zed.terminal.env.SHAN_SHUI_PALETTE -ne $Family -or
         $zed.terminal.font_family -ne 'JetBrainsMono NFM' -or
+        $zed.terminal.shell.with_arguments.title_override -ne '山水 - Shan Shui' -or
+        $zed.terminal.shell.with_arguments.args -notcontains '-NoLogo' -or
         $zed.theme_overrides.($zed.theme.light).'terminal.background' -ne $Light -or
         $zed.theme_overrides.($zed.theme.dark).'terminal.background' -ne $Dark) {
         throw "$Family did not match the Windows Terminal, Zed and PowerShell fixture expectations."
