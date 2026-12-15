@@ -5,7 +5,7 @@
 <p align="center">A Chinese ink landscape and a custom PowerShell prompt for Windows Terminal.</p>
 
 <p align="center">
-  <a href="#terminal-gallery">Gallery</a> ·
+  <a href="#terminal-gallery">Gallery</a> · <a href="#zed-terminal-demo">Zed demo</a> ·
   <a href="#install-the-original-edition">Installer</a> ·
   <a href="#install-the-prerequisites-yourself">Manual setup</a> ·
   <a href="#how-the-prompt-works">Oh My Posh</a> ·
@@ -57,6 +57,19 @@ The original edition uses warm paper, ink-colored text, and a red dragon beside 
 </details>
 
 *Recorded from PowerShell in a sample Git repository. The panels show captured terminal output.*
+
+## Zed terminal demo
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/zed-agents-dark.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/zed-agents-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/zed-agents-dark.gif">
+  <img src="docs/images/zed-agents-light.gif" width="820" alt="Animated mockup of Zed with Codex and Claude Code in two integrated terminal panes using the Stone palette">
+</picture>
+
+[Light preview](docs/images/zed-agents-light.gif) · [Dark preview](docs/images/zed-agents-dark.gif)
+
+*An animated illustration of Codex and Claude Code in Zed using the Stone palette. The prompts and responses are scripted for the demo, so viewing it runs neither tool.*
 
 ## Install the original edition
 
