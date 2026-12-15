@@ -29,7 +29,7 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         $names -notcontains 'Shan Shui Stone' -or $names -notcontains 'Shan Shui Clay' -or
         -not $welcome -or $welcome.commandline -notlike '* -NoExit -File "*Welcome.ps1"' -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'Welcome.ps1')) -or
-        $welcome.backgroundImageAlignment -ne 'topRight' -or $welcome.backgroundImageStretchMode -ne 'none' -or
+        $welcome.backgroundImageAlignment -ne 'topLeft' -or $welcome.backgroundImageStretchMode -ne 'none' -or
         $welcome.backgroundImageOpacity -ne 1 -or
         $welcome.backgroundImage -ne (Join-Path $parameters.ThemeDirectory 'welcome-mountains.png') -or
         -not (Test-Path -LiteralPath $welcome.backgroundImage) -or
