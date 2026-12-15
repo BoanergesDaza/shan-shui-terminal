@@ -149,7 +149,7 @@ Shan Shui uses `MAJOR.MINOR.PATCH` with optional pre-release labels.
 
 Use `-alpha.1` for early experiments, `-beta.1` for wider testing, and `-rc.1` for a release candidate. A stable release drops the suffix. Increment the pre-release counter when publishing a new build of the same stage.
 
-The [v1.0.0 release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.0.0) is the archived original and retains its executable's internal version, `1.2.0.0`. The [v1.1.0-beta.1 pre-release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.1.0-beta.1) adds Stone, Clay, and Zed support. Tags preserve each released snapshot.
+The [v1.0.0 release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.0.0) is the archived original and retains its executable's internal version, `1.2.0.0`. Try the [v1.1.0-beta.2 pre-release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.1.0-beta.2) for the updated welcome screen, Stone and Clay palettes, and matching Zed settings. Tags preserve each released snapshot.
 
 ## Stone and Clay preview
 
@@ -161,7 +161,7 @@ Builds from this branch open **Shan Shui Welcome** when Windows Terminal starts 
 
 ### Download the beta
 
-Download the installer from the [v1.1.0-beta.1 release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.1.0-beta.1) and choose Stone or Clay from the setup menu. The release notes cover applying and switching palettes in Zed.
+Download the installer from the [v1.1.0-beta.2 release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.1.0-beta.2) and choose Stone or Clay from the setup menu. The release notes cover applying and switching palettes in Zed.
 
 ### Build and run the preview installer
 
