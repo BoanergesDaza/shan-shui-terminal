@@ -141,6 +141,12 @@ Look under `~/.shan-shui/backups/` for the backup created by the original instal
 
 ## Release versions
 
-`v1.0.0` is the first versioned repository snapshot. The archived executable retains its internal assembly version, `1.2.0.0`. A freshly built executable can have a different checksum because of build timestamps.
+Shan Shui uses `MAJOR.MINOR.PATCH` with optional pre-release labels.
 
-The [Stone and Clay preview](../../tree/feature/stone-clay#stone-and-clay-preview) adds system-aware light and dark palettes and matching Zed terminal colors.
+- `1.0.1` is a compatible fix.
+- `1.1.0` adds compatible features such as new palettes or editor integration.
+- `2.0.0` is for changes that break existing setup or upgrade workflows.
+
+Use `-alpha.1` for early experiments, `-beta.1` for wider testing, and `-rc.1` for a release candidate. A stable release drops the suffix. Increment the pre-release counter when publishing a new build of the same stage.
+
+The [v1.0.0 release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.0.0) is the archived original and retains its executable's internal version, `1.2.0.0`. The [v1.1.0-beta.1 pre-release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.1.0-beta.1) adds Stone, Clay, and Zed support. Tags preserve each released snapshot.
