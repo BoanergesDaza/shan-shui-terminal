@@ -14,9 +14,18 @@
 
 ## Terminal gallery
 
-Open a panel to see the prompt in action. The Stone and Clay previews follow your device's color preference.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/images/stone-terminal.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/stone-terminal-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/terminal-demo-dark.gif">
+  <img src="docs/images/terminal-demo-light.gif" width="760" alt="Animated Shan Shui terminal typing git status --short and moving through two PSReadLine history entries">
+</picture>
 
-<details open>
+*Recorded preview in the Stone palette. The animation plays back a sample session without running commands on your device.*
+
+Open a panel to explore the other palettes. The Stone and Clay previews follow your device's color preference.
+
+<details>
 <summary><strong>Original · Ink landscape</strong></summary>
 
 <img src="docs/images/original-terminal.png" width="760" alt="PowerShell running git status with the original Shan Shui dragon prompt and landscape">
