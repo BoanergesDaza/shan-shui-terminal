@@ -96,3 +96,16 @@ Look under `~/.shan-shui/backups/` for the backup created by the original instal
 `v1.0.0` is the first versioned repository snapshot. The archived executable retains its internal assembly version, `1.2.0.0`. A freshly built executable can have a different checksum because of build timestamps.
 
 The [Stone and Clay preview](../../tree/feature/stone-clay#stone-and-clay-preview) adds system-aware light and dark palettes and matching Zed terminal colors.
+
+<table>
+  <tr>
+    <th>Stone preview · Dark</th>
+    <th>Clay preview · Dark</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/stone-terminal.png" width="390" alt="Stone preview showing two PowerShell history suggestions"></td>
+    <td><img src="docs/images/clay-terminal.png" width="390" alt="Clay preview showing two PowerShell history suggestions"></td>
+  </tr>
+</table>
+
+*Recorded from PowerShell in a sample Git repository and rendered with the preview palettes.*
