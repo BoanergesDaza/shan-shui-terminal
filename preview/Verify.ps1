@@ -29,10 +29,9 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         $names -notcontains 'Shan Shui Stone' -or $names -notcontains 'Shan Shui Clay' -or
         -not $welcome -or $welcome.commandline -notlike '* -NoExit -File "*Welcome.ps1"' -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'Welcome.ps1')) -or
-        $welcome.backgroundImageAlignment -ne 'topLeft' -or $welcome.backgroundImageStretchMode -ne 'none' -or
-        $welcome.backgroundImageOpacity -ne 1 -or
-        $welcome.backgroundImage -ne (Join-Path $parameters.ThemeDirectory 'welcome-mountains.png') -or
-        -not (Test-Path -LiteralPath $welcome.backgroundImage) -or
+        $welcome.backgroundImage -or $welcome.backgroundImageOpacity -ne 0 -or
+        -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-light.sixel')) -or
+        -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-dark.sixel')) -or
         ($wt.profiles.list | Where-Object { $_.name -in 'Shan Shui Stone', 'Shan Shui Clay' -and $_.backgroundImage }) -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.light).background -ne $Light -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.dark).background -ne $Dark -or
