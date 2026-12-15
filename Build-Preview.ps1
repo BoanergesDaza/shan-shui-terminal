@@ -13,6 +13,7 @@ $files = @(
     'preview/Verify.ps1'
     'preview/palettes.json'
     'preview/PowerShell.ps1'
+    'preview/Welcome.ps1'
     'preview/shan-shui.omp.json'
     'src/legacy/payload/shan-shui-tinta.png'
 )

@@ -157,6 +157,8 @@ Stone uses white and neutral gray by day and graphite with pale text at night. C
 
 The [gallery](#terminal-gallery) shows both palettes in light and dark mode.
 
+Builds from this branch open **Shan Shui Welcome** when Windows Terminal starts without arguments and has no existing startup actions or saved window layout. Use **+** to open a working tab with the selected palette.
+
 ### Download the beta
 
 Download the installer from the [v1.1.0-beta.1 release](https://github.com/BoanergesDaza/shan-shui-terminal/releases/tag/v1.1.0-beta.1) and choose Stone or Clay from the setup menu. The release notes cover applying and switching palettes in Zed.

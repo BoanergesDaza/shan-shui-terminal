@@ -17,6 +17,7 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
     $zed = Get-Content -Raw -LiteralPath $parameters.ZedSettings | ConvertFrom-Json
     $active = $wt.profiles.list | Where-Object guid -EQ $wt.defaultProfile
     $names = $wt.profiles.list.name
+    $welcome = $wt.profiles.list | Where-Object name -eq 'Shan Shui Welcome'
     $preview = Get-Content -Raw -LiteralPath $parameters.SharedProfile
     $runtime = Join-Path $parameters.ThemeDirectory 'PowerShell.ps1'
     $token = $null
@@ -26,7 +27,8 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         $active.name -ne "Shan Shui $Family" -or $active.font.face -ne 'JetBrainsMono NFM' -or
         $wt.theme -ne 'system' -or $wt.schemes.Count -ne 4 -or
         $names -notcontains 'Shan Shui Stone' -or $names -notcontains 'Shan Shui Clay' -or
-        $names -notcontains 'Shan Shui Welcome' -or
+        -not $welcome -or $welcome.commandline -notlike '* -NoExit -File "*Welcome.ps1"' -or
+        -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'Welcome.ps1')) -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.light).background -ne $Light -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.dark).background -ne $Dark -or
         $zed.theme.mode -ne 'system' -or $zed.terminal.env.SHAN_SHUI_PALETTE -ne $Family -or
@@ -39,6 +41,10 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
 
 & $installer @parameters -Palette Stone
 Assert-Palette Stone '#F5F5F5' '#202124'
+$initialWT = Get-Content -Raw -LiteralPath $parameters.TerminalSettings | ConvertFrom-Json -AsHashtable
+if ($initialWT.startupActions -ne 'new-tab --profile "Shan Shui Welcome"') {
+    throw 'The welcome profile was not selected at startup.'
+}
 $before = @('TerminalSettings', 'ZedSettings', 'SharedProfile') | ForEach-Object {
     (Get-FileHash -LiteralPath $parameters[$_]).Hash
 }
@@ -55,13 +61,16 @@ $oldZed.terminal.env.DEMO = 'keep'
 $oldZed.theme_overrides.'One Dark'.'editor.background' = '#123456'
 $oldZed | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $parameters.ZedSettings
 $zedHash = (Get-FileHash -LiteralPath $parameters.ZedSettings).Hash
+$initialWT.startupActions = 'new-tab --profile "Command Prompt"'
+$initialWT | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $parameters.TerminalSettings
 & $installer @parameters -Palette Clay
 Assert-Palette Clay '#F5E3D9' '#2E1F1B'
+$updatedWT = Get-Content -Raw -LiteralPath $parameters.TerminalSettings | ConvertFrom-Json
 $newZed = Get-Content -Raw -LiteralPath $parameters.ZedSettings | ConvertFrom-Json
 $backupFolder = Get-ChildItem -LiteralPath (Join-Path $parameters.ThemeDirectory 'backups') -Directory |
     Sort-Object Name -Descending | Select-Object -First 1
 $backup = Get-ChildItem -LiteralPath $backupFolder.FullName -Filter '*-zed.json' -File
-if ($newZed.terminal.env.DEMO -ne 'keep' -or
+if ($updatedWT.startupActions -ne $initialWT.startupActions -or $newZed.terminal.env.DEMO -ne 'keep' -or
     $newZed.theme_overrides.'One Dark'.'editor.background' -ne '#123456' -or
     (Get-Content -Raw -LiteralPath $parameters.HostProfile).Trim() -ne $unrelatedProfile -or
     (Get-FileHash -LiteralPath $backup.FullName).Hash -ne $zedHash) {
