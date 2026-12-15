@@ -1,27 +1,53 @@
 <p align="center">
-  <img src="src/legacy/payload/shan-shui-tinta.png" width="680" alt="Chinese ink landscape with mountains, a winding river, and a red seal">
+  <img src="docs/images/shan-shui-scroll.png" width="820" alt="山水 · Shan Shui Terminal in Chinese brush calligraphy on an ink-wash landscape">
 </p>
-
-<h1 align="center">山水 · Shan Shui Terminal</h1>
 
 <p align="center">A Chinese ink landscape and a custom PowerShell prompt for Windows Terminal.</p>
 
 <p align="center">
+  <a href="#terminal-gallery">Gallery</a> ·
   <a href="#install-the-original-edition">Installer</a> ·
   <a href="#install-the-prerequisites-yourself">Manual setup</a> ·
   <a href="#how-the-prompt-works">Oh My Posh</a> ·
   <a href="#build-from-source">Build</a>
 </p>
 
-## At the prompt
+## Terminal gallery
 
-Shan Shui means “mountain and water.” The original edition takes its palette from the landscape. It uses warm paper, ink-colored text, and a red dragon beside the prompt.
+Open a panel to see the prompt in action. The Stone and Clay previews follow your device's color preference.
 
-<p align="center">
-  <img src="docs/images/original-terminal.png" width="720" alt="A PowerShell session running git status with the original Shan Shui prompt and ink landscape">
-</p>
+<details open>
+<summary><strong>Original · Ink landscape</strong></summary>
 
-*Recorded from a PowerShell session in a sample Git repository and rendered with the original terminal palette and background.*
+<img src="docs/images/original-terminal.png" width="760" alt="PowerShell running git status with the original Shan Shui dragon prompt and landscape">
+
+The original edition uses warm paper, ink-colored text, and a red dragon beside the prompt.
+
+</details>
+
+<details>
+<summary><strong>Stone · Warm gray</strong></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/stone-terminal.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/stone-terminal-light.png">
+  <img src="docs/images/stone-terminal-light.png" width="760" alt="PowerShell in the Stone palette with a Git branch and two PSReadLine history suggestions">
+</picture>
+
+</details>
+
+<details>
+<summary><strong>Clay · Soft terracotta</strong></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/clay-terminal.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/clay-terminal-light.png">
+  <img src="docs/images/clay-terminal-light.png" width="760" alt="PowerShell in the Clay palette with a Git branch and two PSReadLine history suggestions">
+</picture>
+
+</details>
+
+*Recorded from PowerShell in a sample Git repository. The panels show captured terminal output.*
 
 ## Install the original edition
 
@@ -99,18 +125,7 @@ Look under `~/.shan-shui/backups/` for the backup created by the original instal
 
 Stone uses warm gray and charcoal. Clay uses soft terracotta and brown-black. Both have a light and dark variant. Windows Terminal follows the Windows app appearance setting. Its profile menu has both working profiles and **Shan Shui Welcome**, which shows the original ink landscape.
 
-<table>
-  <tr>
-    <th>Stone · Dark</th>
-    <th>Clay · Dark</th>
-  </tr>
-  <tr>
-    <td><img src="docs/images/stone-terminal.png" width="450" alt="Shan Shui Stone with git status and a PSReadLine history menu"></td>
-    <td><img src="docs/images/clay-terminal.png" width="450" alt="Shan Shui Clay with git status and a PSReadLine history menu"></td>
-  </tr>
-</table>
-
-*Recorded from PowerShell in a sample Git repository and rendered with each profile's dark palette. The suggestions come from PSReadLine.*
+The [gallery](#terminal-gallery) shows both palettes in light and dark mode.
 
 ### Try the preview
 
