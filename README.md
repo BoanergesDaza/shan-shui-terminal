@@ -35,7 +35,7 @@ The original edition uses warm paper, ink-colored text, and a red dragon beside 
 </details>
 
 <details>
-<summary><strong>Stone · Warm gray</strong></summary>
+<summary><strong>Stone · Gray and white</strong></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/stone-terminal.png">
@@ -46,7 +46,7 @@ The original edition uses warm paper, ink-colored text, and a red dragon beside 
 </details>
 
 <details>
-<summary><strong>Clay · Soft terracotta</strong></summary>
+<summary><strong>Clay · Terracotta</strong></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/clay-terminal.png">
