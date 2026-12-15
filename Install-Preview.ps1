@@ -1,3 +1,4 @@
+#Requires -Version 7.4
 param(
     [ValidateSet('Stone', 'Clay')] [string] $Palette = 'Stone',
     [Parameter(Mandatory)] [string] $TerminalSettings,
@@ -32,6 +33,7 @@ function Get-Tint([System.Collections.IDictionary] $Colors, [string] $Name) {
 }
 
 function Read-Settings([string] $Path) {
+    if (-not [IO.File]::Exists([IO.Path]::GetFullPath($Path))) { return [ordered]@{} }
     $value = Get-Content -Raw -LiteralPath $Path | ConvertFrom-Json -AsHashtable
     if ($value -isnot [System.Collections.IDictionary]) { throw "Expected a settings object in $Path." }
     $value
@@ -47,15 +49,16 @@ function Remove-MarkedBlock([string] $Text, [string] $Name) {
 }
 
 $terminal = Read-Settings $TerminalSettings
+$terminal.profiles ??= [ordered]@{}
 if ($terminal.profiles -isnot [System.Collections.IDictionary]) {
     throw 'Windows Terminal settings must contain a profiles object.'
 }
-$profiles = @($terminal.profiles.list | Where-Object { $_.guid -notin $profileIds.Values })
-$schemes = @($terminal.schemes | Where-Object { $_.name -notmatch '^Shan Shui (Stone|Clay) (Light|Dark)$' })
+$profiles = @($terminal.profiles.list | Where-Object { $_ -and $_.guid -notin $profileIds.Values })
+$schemes = @($terminal.schemes | Where-Object { $_ -and $_.name -notmatch '^Shan Shui (Stone|Clay) (Light|Dark)$' })
 $terminal.theme = 'system'
 
 foreach ($family in $palettes.Keys) {
-    $names = @{}
+    $names = [ordered]@{}
     foreach ($mode in 'light', 'dark') {
         $colors = $palettes[$family][$mode]
         $names[$mode] = "Shan Shui $family $($mode.Substring(0,1).ToUpperInvariant() + $mode.Substring(1))"
@@ -73,12 +76,12 @@ foreach ($family in $palettes.Keys) {
         }
         $schemes += $scheme
     }
-    $profiles += @{
+    $profiles += [ordered]@{
         guid = $profileIds[$family]
         name = "Shan Shui $family"
         commandline = '"' + $PowerShell + '" -NoLogo'
-        environment = @{ SHAN_SHUI_PALETTE = $family }
-        font = @{ face = $font; size = 15; weight = 'normal' }
+        environment = [ordered]@{ SHAN_SHUI_PALETTE = $family }
+        font = [ordered]@{ face = $font; size = 15; weight = 'normal' }
         colorScheme = $names
         cursorShape = 'bar'
         padding = '12'
@@ -89,7 +92,8 @@ foreach ($family in $palettes.Keys) {
 $directory = [IO.Path]::GetFullPath($ThemeDirectory)
 $art = Join-Path $directory 'shan-shui-tinta.png'
 $selected = $profiles | Where-Object guid -EQ $profileIds[$Palette]
-$welcome = $selected.Clone()
+$welcome = [ordered]@{}
+foreach ($key in $selected.Keys) { $welcome.Add($key, $selected[$key]) }
 $welcome.guid = $profileIds.Welcome
 $welcome.name = $welcomeName
 $welcome.commandline += ' -NoExit -Command "Write-Host ''山水 · Shan Shui''"'
@@ -104,24 +108,24 @@ Add-Text $TerminalSettings ($terminal | ConvertTo-Json -Depth 100)
 if ($ZedSettings) {
     $zed = Read-Settings $ZedSettings
     if ($zed.theme -isnot [System.Collections.IDictionary]) {
-        $zed.theme = @{ light = 'One Light'; dark = 'One Dark' }
+        $zed.theme = [ordered]@{ light = 'One Light'; dark = 'One Dark' }
     }
     if (-not $zed.theme.light) { $zed.theme.light = 'One Light' }
     if (-not $zed.theme.dark) { $zed.theme.dark = 'One Dark' }
     if ($zed.theme.light -eq $zed.theme.dark) { throw 'Choose distinct light and dark themes in Zed settings first.' }
     $zed.theme.mode = 'system'
-    $zed.terminal ??= @{}
-    $zed.terminal.env ??= @{}
+    $zed.terminal ??= [ordered]@{}
+    $zed.terminal.env ??= [ordered]@{}
     $zed.terminal.env.SHAN_SHUI_PALETTE = $Palette
-    $zed.terminal.shell = @{ with_arguments = @{ program = $PowerShell; args = @('-NoLogo') } }
+    $zed.terminal.shell = [ordered]@{ with_arguments = [ordered]@{ program = $PowerShell; args = @('-NoLogo') } }
     $zed.terminal.font_family = $font
     $zed.terminal.font_size = 20
     $zed.terminal.line_height = 'standard'
-    $zed.theme_overrides ??= @{}
+    $zed.theme_overrides ??= [ordered]@{}
     foreach ($mode in 'light', 'dark') {
         $colors = $palettes[$Palette][$mode]
         $name = $zed.theme[$mode]
-        $zed.theme_overrides[$name] ??= @{}
+        $zed.theme_overrides[$name] ??= [ordered]@{}
         $style = $zed.theme_overrides[$name]
         $style['terminal.background'] = $colors.background
         $style['terminal.ansi.background'] = $colors.background

@@ -145,11 +145,24 @@ Look under `~/.shan-shui/backups/` for the backup created by the original instal
 
 ## Stone and Clay preview
 
-Stone uses warm gray and charcoal. Clay uses soft terracotta and brown-black. Both have a light and dark variant. Windows Terminal follows the Windows app appearance setting. Its profile menu has both working profiles and **Shan Shui Welcome**, which shows the original ink landscape.
+Stone uses white and neutral gray by day and graphite with pale text at night. Clay uses pale terracotta by day and deep fired-clay tones at night. Windows Terminal follows the Windows app appearance setting. Its profile menu has both working profiles and **Shan Shui Welcome**, which shows the original ink landscape.
 
 The [gallery](#terminal-gallery) shows both palettes in light and dark mode.
 
-### Try the preview
+### Build and run the preview installer
+
+From PowerShell 7.4 or later on 64-bit Windows, build and verify the installer with the .NET Framework 4.x compiler.
+
+```powershell
+pwsh -NoProfile -File .\Build-Preview.ps1 -Verify
+.\dist\ShanShuiTerminal-Setup.exe
+```
+
+The menu lets you choose Stone or Clay. Both always appear in Windows Terminal's profile menu. Your choice becomes the default in Windows Terminal and applies to the Zed terminal when Zed is installed. Run setup again to switch Zed between the palettes. The installer uses WinGet for missing PowerShell, Windows Terminal, or Oh My Posh and installs the JetBrainsMono NFM font through Oh My Posh if needed.
+
+Use `--stone` or `--clay` to select a palette from the command line. Use `--verify` to test both palettes against disposable settings, including a clean install, a repeated install, and the switch from Stone to Clay. Verification requires PowerShell 7.4 or later.
+
+### Apply the preview from PowerShell
 
 Install PowerShell 7 and Oh My Posh using the [prerequisite commands above](#install-the-prerequisites-yourself), then run `oh-my-posh font install JetBrainsMono`. The preview uses the installed `JetBrainsMono NFM` family. Windows Terminal uses 15 points. Zed starts at 20 pixels for a comparable size at 96 DPI.
 

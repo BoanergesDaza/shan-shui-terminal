@@ -1,10 +1,10 @@
 {
   "Stone": {
-    "light": { "background": "#F1ECDF", "foreground": "#383431", "selection": "#DED7CF", "red": "#96392E", "green": "#405D4B", "yellow": "#705322", "blue": "#405A73", "purple": "#694D68", "cyan": "#395E60", "muted": "#675E55" },
-    "dark":  { "background": "#242221", "foreground": "#E2DACF", "selection": "#403B37", "red": "#E58F7F", "green": "#A1B6A3", "yellow": "#D1B483", "blue": "#A7B8CE", "purple": "#C6A8CA", "cyan": "#9FBFC0", "muted": "#A69C91" }
+    "light": { "background": "#F5F5F5", "foreground": "#292B2E", "selection": "#DFE0E2", "red": "#983D37", "green": "#405B51", "yellow": "#705727", "blue": "#425B75", "purple": "#654F70", "cyan": "#3D5D63", "muted": "#595D63" },
+    "dark":  { "background": "#202124", "foreground": "#ECEDEF", "selection": "#3A3C41", "red": "#EA9B93", "green": "#ABC0B2", "yellow": "#D3B989", "blue": "#B0C2DB", "purple": "#CAB6D3", "cyan": "#A9C7CB", "muted": "#AFB2B8" }
   },
   "Clay": {
-    "light": { "background": "#F3E9DD", "foreground": "#42352F", "selection": "#E7D4C7", "red": "#943F33", "green": "#465D4A", "yellow": "#755024", "blue": "#465B72", "purple": "#724D60", "cyan": "#415E5F", "muted": "#765B50" },
-    "dark":  { "background": "#2B2321", "foreground": "#E7D7CB", "selection": "#503A33", "red": "#EB998A", "green": "#A9B6A3", "yellow": "#D6B183", "blue": "#ADBACD", "purple": "#CEADBE", "cyan": "#A6BDBD", "muted": "#CAA092" }
+    "light": { "background": "#F5E3D9", "foreground": "#402A23", "selection": "#ECC6B6", "red": "#943C2C", "green": "#465D4A", "yellow": "#76501F", "blue": "#435A71", "purple": "#734C60", "cyan": "#3C5E5F", "muted": "#765142" },
+    "dark":  { "background": "#2E1F1B", "foreground": "#F2DED3", "selection": "#57362C", "red": "#F0A18A", "green": "#AEC1A7", "yellow": "#DBB583", "blue": "#AEBED4", "purple": "#D3AFBE", "cyan": "#AAC2BF", "muted": "#D2A694" }
   }
 }
