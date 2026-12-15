@@ -17,6 +17,8 @@ $files = @(
     'preview/shan-shui.omp.json'
     'preview/welcome-light.sixel'
     'preview/welcome-dark.sixel'
+    'preview/welcome-light-compact.sixel'
+    'preview/welcome-dark-compact.sixel'
 )
 $dist = New-Item -Path (Join-Path $PSScriptRoot 'dist') -ItemType Directory -Force
 $work = New-Item -Path (Join-Path $dist.FullName ('preview-build-' + [guid]::NewGuid())) -ItemType Directory

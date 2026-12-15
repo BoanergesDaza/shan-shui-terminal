@@ -18,6 +18,7 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
     $active = $wt.profiles.list | Where-Object guid -EQ $wt.defaultProfile
     $names = $wt.profiles.list.name
     $welcome = $wt.profiles.list | Where-Object name -eq 'Shan Shui Welcome'
+    $workProfiles = $wt.profiles.list | Where-Object { $_.name -in 'Shan Shui Stone', 'Shan Shui Clay' }
     $preview = Get-Content -Raw -LiteralPath $parameters.SharedProfile
     $runtime = Join-Path $parameters.ThemeDirectory 'PowerShell.ps1'
     $token = $null
@@ -28,11 +29,17 @@ function Assert-Palette([string] $Family, [string] $Light, [string] $Dark) {
         $wt.theme -ne 'system' -or $wt.schemes.Count -ne 4 -or
         $names -notcontains 'Shan Shui Stone' -or $names -notcontains 'Shan Shui Clay' -or
         -not $welcome -or $welcome.commandline -notlike '* -NoExit -File "*Welcome.ps1"' -or
+        $welcome.tabTitle -ne '山水 - Shan Shui' -or -not $welcome.suppressApplicationTitle -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'Welcome.ps1')) -or
         $welcome.backgroundImage -or $welcome.backgroundImageOpacity -ne 0 -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-light.sixel')) -or
         -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-dark.sixel')) -or
-        ($wt.profiles.list | Where-Object { $_.name -in 'Shan Shui Stone', 'Shan Shui Clay' -and $_.backgroundImage }) -or
+        -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-light-compact.sixel')) -or
+        -not (Test-Path -LiteralPath (Join-Path $parameters.ThemeDirectory 'welcome-dark-compact.sixel')) -or
+        ($workProfiles | Where-Object {
+            $_.backgroundImage -or $_.backgroundImageOpacity -ne 0 -or
+            $_.tabTitle -ne '山水 - Shan Shui' -or -not $_.suppressApplicationTitle
+        }) -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.light).background -ne $Light -or
         ($wt.schemes | Where-Object name -EQ $active.colorScheme.dark).background -ne $Dark -or
         $zed.theme.mode -ne 'system' -or $zed.terminal.env.SHAN_SHUI_PALETTE -ne $Family -or

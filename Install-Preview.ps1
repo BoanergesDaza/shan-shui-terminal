@@ -15,6 +15,7 @@ $palettes = Get-Content -Raw -LiteralPath (Join-Path $assets 'palettes.json') | 
 $Palette = $palettes.Keys | Where-Object { $_ -eq $Palette }
 $font = 'JetBrainsMono NFM'
 $welcomeName = 'Shan Shui Welcome'
+$tabTitle = '山水 - Shan Shui'
 $profileIds = @{
     Stone = '{5bc1dd7a-5d14-47b6-951a-dec91a04ed24}'
     Clay = '{a660bc22-01bd-44e4-b41b-69d8219b8665}'
@@ -79,6 +80,8 @@ foreach ($family in $palettes.Keys) {
     $profiles += [ordered]@{
         guid = $profileIds[$family]
         name = "Shan Shui $family"
+        tabTitle = $tabTitle
+        suppressApplicationTitle = $true
         commandline = '"' + $PowerShell + '" -NoLogo'
         environment = [ordered]@{ SHAN_SHUI_PALETTE = $family }
         font = [ordered]@{ face = $font; size = 15; weight = 'normal' }
@@ -86,6 +89,8 @@ foreach ($family in $palettes.Keys) {
         cursorShape = 'bar'
         padding = '12'
         opacity = 100
+        backgroundImage = ''
+        backgroundImageOpacity = 0
     }
 }
 
@@ -96,11 +101,7 @@ $welcome = [ordered]@{}
 foreach ($key in $selected.Keys) { $welcome.Add($key, $selected[$key]) }
 $welcome.guid = $profileIds.Welcome
 $welcome.name = $welcomeName
-$welcome.tabTitle = $welcomeName
-$welcome.suppressApplicationTitle = $true
 $welcome.commandline += ' -NoExit -File "' + $welcomeScript + '"'
-$welcome.backgroundImage = ''
-$welcome.backgroundImageOpacity = 0
 $welcome.padding = '24'
 $terminal.profiles.list = @($profiles) + $welcome
 $terminal.schemes = $schemes
@@ -147,8 +148,7 @@ if ($ZedSettings) {
     Add-Text $ZedSettings ($zed | ConvertTo-Json -Depth 100)
 }
 
-foreach ($mode in 'light', 'dark') {
-    $art = "welcome-$mode.sixel"
+foreach ($art in 'welcome-light.sixel', 'welcome-dark.sixel', 'welcome-light-compact.sixel', 'welcome-dark-compact.sixel') {
     $pending[(Join-Path $directory $art)] = [IO.File]::ReadAllBytes((Join-Path $assets $art))
 }
 $pending[$welcomeScript] = [IO.File]::ReadAllBytes((Join-Path $assets 'Welcome.ps1'))
