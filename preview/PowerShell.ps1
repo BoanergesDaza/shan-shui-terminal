@@ -1,5 +1,13 @@
 # This script is loaded by the shared PowerShell profile.
-if ($Host.Name -ne 'ConsoleHost' -or -not $Host.UI.SupportsVirtualTerminal -or
+if (-not (Get-Alias -Name ll -ErrorAction SilentlyContinue)) {
+    Set-Alias -Name ll -Value Get-ChildItem -Scope Global
+}
+if (-not (Get-Alias -Name grep -ErrorAction SilentlyContinue)) {
+    Set-Alias -Name grep -Value Select-String -Scope Global
+}
+
+if ($Host.Name -ne 'ConsoleHost' -or
+    -not ($Host.UI.SupportsVirtualTerminal -or $env:WT_SESSION -or $env:TERM_PROGRAM -or $env:SHAN_SHUI_PALETTE) -or
     [Console]::IsInputRedirected -or [Console]::IsOutputRedirected) {
     return
 }

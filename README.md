@@ -48,7 +48,7 @@ Oh My Posh loads from the shared PowerShell 7 profile. Other editors can use the
 
 ### Try the preview
 
-Install PowerShell 7, Oh My Posh, and JetBrainsMono Nerd Font first. Windows Terminal uses 15 points. Zed uses a 20-pixel setting as a starting size for a comparable display at 96 DPI.
+Install PowerShell 7 and Oh My Posh, then run `oh-my-posh font install JetBrainsMono`. The preview uses its `JetBrainsMono NFM` family. Windows Terminal uses 15 points. Zed uses a 20-pixel setting as a starting size for a comparable display at 96 DPI.
 
 Pass the settings paths for the Windows Terminal edition you have and for Zed if installed. This example uses the stable Microsoft Store edition of Windows Terminal.
 
