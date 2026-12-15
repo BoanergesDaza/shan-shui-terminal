@@ -90,7 +90,7 @@ foreach ($family in $palettes.Keys) {
 }
 
 $directory = [IO.Path]::GetFullPath($ThemeDirectory)
-$art = Join-Path $directory 'shan-shui-tinta.png'
+$art = Join-Path $directory 'welcome-mountains.png'
 $welcomeScript = Join-Path $directory 'Welcome.ps1'
 $selected = $profiles | Where-Object guid -EQ $profileIds[$Palette]
 $welcome = [ordered]@{}
@@ -101,8 +101,10 @@ $welcome.tabTitle = $welcomeName
 $welcome.suppressApplicationTitle = $true
 $welcome.commandline += ' -NoExit -File "' + $welcomeScript + '"'
 $welcome.backgroundImage = $art
-$welcome.backgroundImageOpacity = 0.40
-$welcome.backgroundImageStretchMode = 'uniformToFill'
+$welcome.backgroundImageAlignment = 'topRight'
+$welcome.backgroundImageOpacity = 1.0
+$welcome.backgroundImageStretchMode = 'none'
+$welcome.padding = '24'
 $terminal.profiles.list = @($profiles) + $welcome
 $terminal.schemes = $schemes
 $terminal.defaultProfile = $selected.guid
@@ -148,7 +150,7 @@ if ($ZedSettings) {
     Add-Text $ZedSettings ($zed | ConvertTo-Json -Depth 100)
 }
 
-$pending[$art] = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'src/legacy/payload/shan-shui-tinta.png'))
+$pending[$art] = [IO.File]::ReadAllBytes((Join-Path $assets 'welcome-mountains.png'))
 $pending[$welcomeScript] = [IO.File]::ReadAllBytes((Join-Path $assets 'Welcome.ps1'))
 $pending[(Join-Path $directory 'shan-shui.omp.json')] = [IO.File]::ReadAllBytes((Join-Path $assets 'shan-shui.omp.json'))
 $selections = foreach ($family in $palettes.Keys) {

@@ -15,7 +15,7 @@ $files = @(
     'preview/PowerShell.ps1'
     'preview/Welcome.ps1'
     'preview/shan-shui.omp.json'
-    'src/legacy/payload/shan-shui-tinta.png'
+    'preview/welcome-mountains.png'
 )
 $dist = New-Item -Path (Join-Path $PSScriptRoot 'dist') -ItemType Directory -Force
 $work = New-Item -Path (Join-Path $dist.FullName ('preview-build-' + [guid]::NewGuid())) -ItemType Directory
